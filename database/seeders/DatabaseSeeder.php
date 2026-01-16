@@ -1,0 +1,47 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use App\Models\Patient;
+use App\Models\Appointment;
+use App\Models\TreatmentRecord;
+use App\Models\Payment;
+use App\Models\Surgery;
+// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        // Create admin user
+        User::factory()->create([
+            'name' => 'Abdulrahman',
+            'email' => 'Abdulrahman@example.com',
+            'password'=>bcrypt('123456789'),
+            'email_verified_at'=>time()
+        ]);
+
+        // Create additional users
+        User::factory(5)->create();
+
+        // Create patients
+        Patient::factory(20)->create();
+
+        // Create appointments
+        Appointment::factory(30)->create();
+
+        // Create treatment records
+        TreatmentRecord::factory(25)->create();
+
+        // Create surgeries
+        Surgery::factory(15)->create();
+
+        // Create payments
+        Payment::factory(40)->create();
+    }
+}
