@@ -1,0 +1,56 @@
+# Render deployment configuration for Docker-based Laravel app
+# Replace placeholder values (repo, env vars) before pushing
+
+services:
+  - type: web
+    name: clinic-project
+    env: docker
+    repo: https://github.com/wwwalkhllocom-a11y/ClinicProject---AI.git
+    branch: main
+    dockerfilePath: Dockerfile
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        value: "REPLACE_WITH_APP_KEY"
+      - key: APP_URL
+        value: "https://your-service.onrender.com"
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        value: "<DB_HOST>"
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_DATABASE
+        value: "<DB_NAME>"
+      - key: DB_USERNAME
+        value: "<DB_USER>"
+      - key: DB_PASSWORD
+        value: "<DB_PASS>"
+
+# Persistent disk for Laravel storage (optional)
+disks:
+  - name: storage
+    size_gb: 1
+
+mounts:
+  - name: storage
+    path: /var/www/html/storage/app/public
+
+# Optional: managed database on Render (uncomment/edit if you want Render to create DB)
+# databases:
+#   - name: clinic-db
+#     engine: postgresql
+#     version: "15"
+#     plan: free
+#     disk: 1
+
+# Notes:
+# - Replace the `repo` field with your GitHub repo URL or remove it to connect from the Render UI.
+# - For secrets (APP_KEY, DB_PASSWORD) it's safer to set them in the Render dashboard rather than
+#   committing them here. You can leave placeholders and add real values in Service → Environment.
