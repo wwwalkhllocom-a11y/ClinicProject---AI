@@ -18,7 +18,7 @@ if [ ! -f /var/www/html/database/database.sqlite ] || [ ! -s /var/www/html/datab
     
     # Run seeder if database is fresh
     echo "==> Seeding database with test data..."
-    php /var/www/html/artisan db:seed --no-interaction || true
+    php /var/www/html/artisan db:seed --force --no-interaction || true
 fi
 
 # Clear caches
