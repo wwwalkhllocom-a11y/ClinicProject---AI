@@ -41,11 +41,18 @@ RUN composer install --optimize-autoloader --no-dev
 # Build frontend assets
 RUN npm install && npm run build
 
-# Set permissions for storage and cache
-RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
+# Create SQLite database file and set permissions early
+RUN touch /var/www/html/database/database.sqlite
+
+# Set permissions for storage, cache, and database
+RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/database
+RUN chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/database
 
 # Ensure public directory has proper permissions
 RUN chmod -R 755 /var/www/html/public && chown -R www-data:www-data /var/www/html/public
+
+# Generate Apache config with ServerName to suppress warnings
+RUN sed -i 's/#ServerName www.example.com/ServerName clinicproject.onrender.com/' /etc/apache2/sites-available/000-default.conf || true
 
 # Expose port 80
 EXPOSE 80
