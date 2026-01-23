@@ -58,5 +58,5 @@ Route::middleware('auth:sanctum')->group(function () {
     });
     
     // AI Query (if controller exists)
-    Route::post('/ai-query', [AiQueryController::class, 'query'])->name('ai.query');
+    Route::post('/ai-query', [AiQueryController::class, 'query']);
 });
