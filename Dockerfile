@@ -54,8 +54,12 @@ RUN chmod -R 755 /var/www/html/public && chown -R www-data:www-data /var/www/htm
 # Generate Apache config with ServerName to suppress warnings
 RUN sed -i 's/#ServerName www.example.com/ServerName clinicproject.onrender.com/' /etc/apache2/sites-available/000-default.conf || true
 
+# Copy startup script
+COPY startup.sh /var/www/html/startup.sh
+RUN chmod +x /var/www/html/startup.sh
+
 # Expose port 80
 EXPOSE 80
 
-# Start Apache
-CMD ["apache2-foreground"]
+# Start with startup script
+CMD ["/var/www/html/startup.sh"]
