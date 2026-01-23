@@ -3,6 +3,13 @@ set -e
 
 echo "==> Running Laravel startup commands..."
 
+# Fix APP_URL if it's HTTP on production
+if [ "$APP_ENV" = "production" ] && [[ "$APP_URL" == http://* ]]; then
+    APP_URL=${APP_URL//http:/https:}
+    export APP_URL
+    echo "==> Fixed APP_URL to HTTPS: $APP_URL"
+fi
+
 # Run migrations
 if [ ! -f /var/www/html/database/database.sqlite ] || [ ! -s /var/www/html/database/database.sqlite ]; then
     echo "==> Creating SQLite database and running migrations..."
