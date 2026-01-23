@@ -15,6 +15,10 @@ if [ ! -f /var/www/html/database/database.sqlite ] || [ ! -s /var/www/html/datab
     echo "==> Creating SQLite database and running migrations..."
     touch /var/www/html/database/database.sqlite
     php /var/www/html/artisan migrate --force --no-interaction || true
+    
+    # Run seeder if database is fresh
+    echo "==> Seeding database with test data..."
+    php /var/www/html/artisan db:seed --no-interaction || true
 fi
 
 # Clear caches
