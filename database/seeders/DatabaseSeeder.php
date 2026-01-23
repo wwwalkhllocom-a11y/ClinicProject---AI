@@ -18,16 +18,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create admin user
-        User::factory()->create([
-            'name' => 'Abdulrahman',
-            'email' => 'Abdulrahman@example.com',
-            'password'=>bcrypt('123456789'),
-            'email_verified_at'=>time()
-        ]);
+        // Create admin user only if not exists
+        if (!User::where('email', 'Abdulrahman@example.com')->exists()) {
+            User::factory()->create([
+                'name' => 'Abdulrahman',
+                'email' => 'Abdulrahman@example.com',
+                'password' => bcrypt('123456789'),
+                'email_verified_at' => now()
+            ]);
+        }
 
-        // Create additional users
-        User::factory(5)->create();
+        // Create additional users only if count is low
+        if (User::count() < 6) {
+            User::factory(5)->create();
+        }
 
         // Create patients
         Patient::factory(20)->create();
